@@ -19,3 +19,15 @@ Welcome to the yuany.gihub.io wiki!
 
 windows系统tensorflow只支持windows 64
 
+使用pyinstaller 编译 windows exe:
+
+ImportError: cannot import name 'is module satisfies'是因为包中没有is module satisfies 模块。
+
+将其hook-botocore.py 中
+
+`from PyInstaller.compat import is_py2, is_module_satisfie`s 
+
+替换为
+
+`from PyInstaller.utils.hooks import is_py2,is_module_satisfies`
+
